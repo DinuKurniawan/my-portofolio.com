@@ -75,10 +75,8 @@ for (const id of ["home", "about", "education", "experience", "skills", "certifi
 console.log("\n[4] FR yang bisa dicek statis");
 check(!/data-electric-border/.test(html), "electric border sudah dilepas (FR-H08)");
 check(!/electric-border\.js/.test(html), "script electric-border.js tidak dimuat");
-check(
-  /href="https:\/\/wa\.me\/6281384634526"[\s\S]{0,200}?Hire Me/.test(html),
-  "Hire Me → wa.me (FR-N02/§17.7)",
-);
+check(/id="preloader"/.test(html), "preloader tampil sebelum halaman");
+check(!/Hire Me/.test(html), "tombol Hire Me sudah dilepas dari navbar");
 check(
   /href="\.\/public\/cv\/Curriculum%20Vitae\.pdf"[\s\S]{0,300}?\n\s*download/.test(html),
   "Download CV → PDF lokal + atribut download (FR-H05)",
@@ -135,7 +133,11 @@ check(
   /href="https:\/\/wa\.me\/6281384634526"[\s\S]{0,200}?\+62 813-8463-4526/.test(html),
   "kartu WhatsApp → wa.me (FR-CT04)",
 );
-check(/Follow Me/.test(html), "blok Follow Me ada (FR-CT05)");
+check(
+  (html.match(/class="social-link\b/g) || []).length === 9,
+  "social-link: navbar(3) + drawer(3) + footer(3)",
+);
+check(!/Follow Me/.test(html), "blok Follow Me di Contact sudah dilepas");
 check(!/stripe-divider/.test(html), "stripe-divider sudah dibersihkan (FR-CT07)");
 check(!/indigo-/.test(html), "tidak ada kelas indigo tersisa di HTML (§14)");
 check(

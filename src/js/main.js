@@ -1,3 +1,35 @@
+// ── Preloader: progres 0–100%, santai ~2,5 detik ─────────────────────────
+const preloader = document.getElementById("preloader");
+const preloaderFill = document.getElementById("preloader-fill");
+const preloaderPercent = document.getElementById("preloader-percent");
+if (preloader && preloaderFill && preloaderPercent) {
+  const hidePreloader = () => preloader.classList.add("is-hidden");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reducedMotion) {
+    if (document.readyState === "complete") hidePreloader();
+    else window.addEventListener("load", hidePreloader, { once: true });
+  } else {
+    const duration = 2500;
+    const startedAt = performance.now();
+    let loaded = document.readyState === "complete";
+    if (!loaded)
+      window.addEventListener("load", () => (loaded = true), { once: true });
+
+    const tick = (now) => {
+      const t = Math.min((now - startedAt) / duration, 1);
+      const eased =
+        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const value = Math.round(eased * 100);
+      preloaderFill.style.width = value + "%";
+      preloaderPercent.textContent = value;
+      if (t < 1 || !loaded) return requestAnimationFrame(tick);
+      hidePreloader();
+    };
+    requestAnimationFrame(tick);
+  }
+}
+
 // ── Scroll Progress Bar ───────────────────────────────────────────────────
 const progressBar = document.getElementById("scroll-progress");
 if (progressBar) {

@@ -627,6 +627,10 @@ body {
   transform: translateY(-3px);
   box-shadow: 0 0 22px var(--color-violet-a35);
 }
+.social-link-sm {
+  width: 2.25rem;
+  height: 2.25rem;
+}
 
 /* ── Lazy Image Loading ─────────────────────────────────────────────────── */
 img[data-src] {
@@ -848,16 +852,6 @@ a.contact-info-value:hover {
   font-size: 0.75rem;
   color: #fca5a5;
   min-height: 1rem;
-}
-
-/* Blok FOLLOW ME (FR-CT05) */
-.follow-label {
-  font-family: var(--font-code);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-  margin-bottom: 0.875rem;
 }
 
 /* ══ FOOTER (PRD §9.11) ══ */
@@ -1524,6 +1518,56 @@ a.contact-info-value:hover {
 /* ═══════════════════════════════════════════════════════════════════════════
    KEREN UPGRADES
    ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Preloader ──────────────────────────────────────────────────────────── */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg);
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+.preloader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.preloader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+.preloader-logo {
+  font-family: var(--font-code);
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.preloader-track {
+  display: block;
+  width: min(18rem, 70vw);
+  height: 6px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: var(--color-line);
+}
+.preloader-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+}
+.preloader-percent {
+  font-family: var(--font-code);
+  font-size: 1.125rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
 
 /* ── Scroll Progress Bar ────────────────────────────────────────────────── */
 .scroll-progress-bar {

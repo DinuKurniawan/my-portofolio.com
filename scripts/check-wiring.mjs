@@ -8,7 +8,6 @@ const html = readFileSync(new URL("index.html", root), "utf8");
 
 // [selector, dipakai untuk apa]
 const REQUIRED_IDS = [
-  ["scroll-progress", "progress bar scroll"],
   ["navbar", "glassmorphism saat scroll"],
   ["menu-btn", "tombol hamburger"],
   ["mobile-menu", "drawer mobile"],

@@ -1569,23 +1569,6 @@ a.contact-info-value:hover {
   font-variant-numeric: tabular-nums;
 }
 
-/* ── Scroll Progress Bar ────────────────────────────────────────────────── */
-.scroll-progress-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 2px;
-  width: 0%;
-  background: linear-gradient(
-    90deg,
-    var(--color-primary) 0%,
-    var(--color-violet-400) 100%
-  );
-  z-index: 9999;
-  transition: width 0.08s linear;
-  box-shadow: 0 0 10px var(--color-violet-a40);
-}
-
 /* ── Hero Photo (PRD FR-H08) ────────────────────────────────────────────────
    Menggantikan electric border: lingkaran ungu + radial glow di belakang foto,
    ring tipis, dan badge status online. `.hero-photo-wrap` dipertahankan karena

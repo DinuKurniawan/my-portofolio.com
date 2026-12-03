@@ -30,18 +30,6 @@ if (preloader && preloaderFill && preloaderPercent) {
   }
 }
 
-// ── Scroll Progress Bar ───────────────────────────────────────────────────
-const progressBar = document.getElementById("scroll-progress");
-if (progressBar) {
-  const updateProgress = () => {
-    const scrolled =
-      window.scrollY /
-      (document.documentElement.scrollHeight - window.innerHeight);
-    progressBar.style.width = Math.min(scrolled * 100, 100) + "%";
-  };
-  window.addEventListener("scroll", updateProgress, { passive: true });
-}
-
 // ── Card 3D Tilt + Mouse Glow ────────────────────────────────────────────────
 document.querySelectorAll(".project-card, .cert-card").forEach((card) => {
   card.addEventListener("mousemove", (e) => {
